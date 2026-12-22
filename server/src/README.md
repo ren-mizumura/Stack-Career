@@ -5,15 +5,16 @@
 ## `index.ts`
 
 ### このファイルは何をするのか
-ローカル開発環境で Express サーバーを起動する入口ファイルです。
+ローカル開発では Express サーバーの待ち受け起動を行い、Vercel 本番（`framework: "express"`）では `export default app` として Express アプリを公開する入口ファイルです。
 
 ### どこまでが責務なのか
 - `env.ts` を最初に読み込んで `.env` を反映すること
-- `PORT`（既定値 `3001`）で `app.listen` を呼び出して待ち受けを開始すること
+- `process.env.VERCEL` が未設定のときのみ `PORT`（既定値 `3001`）で `app.listen` を呼び出すこと
+- Vercel 本番用に `export default app` を公開すること
 
 ### どこから先は別のファイルなのか
 - ミドルウェア登録や `/api/*` ルート構成 → `server/src/app.ts`
-- Vercel 本番での起動入口 → Phase 7 で作成する `api/index.ts`
+- サービス登録や `/api/(.*)` の振り分け → ルート `vercel.json`
 
 ---
 
