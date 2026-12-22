@@ -1,0 +1,23 @@
+# 環境変数ファイル（APIキーやDB接続文字列などの機密情報）
+.env
+client/.env
+server/.env
+.env.local
+.env.*.local
+
+# 外部パッケージ（npm install で再生成できるため Git 管理しない）
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# ビルド出力（npm run build で再生成できる）
+dist/
+client/dist/
+server/dist/
+
+# Vercel のローカル設定キャッシュ
+.vercel/
+
+# OS が自動生成する不要ファイル
+.DS_Store
+Thumbs.db
